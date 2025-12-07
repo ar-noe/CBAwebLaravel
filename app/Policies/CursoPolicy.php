@@ -1,0 +1,36 @@
+<?php
+namespace App\Policies;
+
+use App\Models\Usuario;
+use App\Models\Curso; 
+use Illuminate\Auth\Access\HandlesAuthorization;
+
+class CursoPolicy
+{
+    use HandlesAuthorization;
+
+    public function viewAny(Usuario $usuario)
+    {
+        return in_array($usuario->rol_id, [1, 2]);
+    }
+
+    public function view(Usuario $usuario, $curso)
+    {
+        return in_array($usuario->rol_id, [1, 2]);
+    }
+
+    public function create(Usuario $usuario)
+    {
+        return $usuario->rol_id === 1;
+    }
+
+    public function update(Usuario $usuario, $curso)
+    {
+        return $usuario->rol_id === 1;
+    }
+
+    public function delete(Usuario $usuario, $curso)
+    {
+        return $usuario->rol_id === 1;
+    }
+}
