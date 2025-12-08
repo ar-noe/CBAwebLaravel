@@ -29,8 +29,8 @@ class UsuarioFactory extends Factory
 
         return [
             'correo'=>'cba'.$ci,
-            'contrasenia'=>/*Hash::make*/('Cb@'.$anio.$mes.$dia),
-            'rol_id'=>$this->faker->numberBetween(1, 2),
+            'contrasenia'=>Hash::make('Cb@'.$anio.$mes.$dia),
+            'rol_id'=>$this->faker->numberBetween(1, 3),
             'persona_id'=>$persona->id
         ];
     }

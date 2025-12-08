@@ -46,8 +46,8 @@ class AuthController extends Controller
 
         $usuario=Usuario::where('correo', $request->correo)->first();
         
-        //if(!$usuario || !Hash::check($request->contrasenia, $usuario->contrasenia))
-        if (!$usuario || $request->contrasenia !== $usuario->contrasenia)
+        if(!$usuario || !Hash::check($request->contrasenia, $usuario->contrasenia))
+        //if (!$usuario || $request->contrasenia !== $usuario->contrasenia)
         {
             throw ValidationException::withMessages([
                 'correo'=>['Los datos son incorrectos'],

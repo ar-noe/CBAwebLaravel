@@ -36,7 +36,7 @@ class UsuarioController extends Controller
         $this->authorize('create', Usuario::class);
 
         $validated = $request->validate([
-            'correo' => 'required|email|unique:usuarios,correo',
+            'correo' => 'required|unique:usuarios,correo',
             'contrasenia' => 'required|string|min:6',
             'rol_id' => 'required|integer|exists:rols,id',
             'persona_id' => 'required|integer|exists:personas,id'

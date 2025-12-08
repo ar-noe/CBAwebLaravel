@@ -38,7 +38,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             SucursalSeeder::class,
             CursoSeeder::class,
-            ModuloSeeder::class
+            ModuloSeeder::class,
+            PersonaSeeder::class,
+            UsuarioSeeder::class,
         ]);
 
 
@@ -46,7 +48,7 @@ class DatabaseSeeder extends Seeder
         Bimestre::factory(10)->create();
         Aula::factory(15)->create();
         //Persona::factory(40)->create(); no se crea porque usuarios crea la persona
-        Usuario::factory(40)->create();
+        Usuario::factory(50)->create();
         ModuloImpartido::factory(10)->create();
         EstudianteInscrito::factory(25)->create();
 

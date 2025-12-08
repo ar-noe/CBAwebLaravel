@@ -32,9 +32,6 @@ class Usuario extends Authenticatable
         return $this->contrasenia;
     }
 
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-    ];
 
      protected $hidden = [
         'contrasenia'
