@@ -36,7 +36,9 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 /* ////////// AUTENTICACION ////////// */
 Route::prefix('auth')->group(function(){
     //            ruta       nombre del controlador y  método en clase
-    Route::post('/register', [AuthController::class, 'register']);
+    Route::middleware('auth:sanctum')->group(function(){
+        Route::post('/register', [AuthController::class, 'register']);
+    });
     Route::post('/login', [AuthController::class, 'login']);
     Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum'); //sale de la sesión  y va autenticar
 });
